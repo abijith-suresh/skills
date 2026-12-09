@@ -62,6 +62,11 @@ want to cut a release. It updates `CHANGELOG.md` and `package.json`, then tags
 Do not edit `CHANGELOG.md` or the package version by hand. Use
 `bun run changeset --empty` when a pull request needs no release.
 
+The CI `changeset` job fails a pull request that changes shipped files without
+a changeset. `changedFilePatterns` in `.changeset/config.json` lists what ships;
+tests, docs, tooling config, and `.github` do not count. Dependabot pull
+requests need no changeset.
+
 ## Prose
 
 Skill text is direct: sentence-case headings, concrete claims, plain punctuation.
