@@ -23,10 +23,20 @@ jobs:
       contents: read
     uses: abijith-suresh/workflows/.github/workflows/dependency-review.yml@c299f85c6c0c73fff9b2a1e420484f5bdb482ff1 # v0.9.0
 
+  changeset:
+    name: changeset
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Require a changeset for changed versioned packages
+        uses: abijith-suresh/workflows/.github/actions/changeset@17bb343baf493ec40eebfa542a83e929affd5d1d # v0.10.0
+
   gate:
     name: gate
     if: ${{ !cancelled() }}
-    needs: [ci, dependency-review]
+    needs: [ci, dependency-review, changeset]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}

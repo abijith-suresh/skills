@@ -16,5 +16,15 @@
   "access": "restricted",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": [],
+  "changedFilePatterns": [
+    "skills/**",
+    "src/**",
+    "!src/**/*.test.ts",
+    "public/**",
+    "scripts/**",
+    "astro.config.ts",
+    "vercel.json",
+    "package.json"
+  ]
 }

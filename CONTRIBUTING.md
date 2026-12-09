@@ -59,8 +59,15 @@ updates a `chore: version skills` pull request. Merge that pull request when you
 want to cut a release. It updates `CHANGELOG.md` and `package.json`, then tags
 `vX.Y.Z` and creates a GitHub Release.
 
-Do not edit `CHANGELOG.md` or the package version by hand. Use
-`bun run changeset --empty` when a pull request needs no release.
+Do not edit `CHANGELOG.md` or the package version by hand. When a pull request
+needs no release, add an empty changeset: a `.changeset/<name>.md` file
+containing only `---` on two lines. The CI check rejects the `{}` front matter
+that `bun run changeset --empty` writes.
+
+The CI `changeset` job fails a pull request that changes shipped files without
+a changeset. `changedFilePatterns` in `.changeset/config.json` lists what ships;
+tests, docs, tooling config, and `.github` do not count. Dependabot pull
+requests need no changeset.
 
 ## Prose
 
