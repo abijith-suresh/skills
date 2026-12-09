@@ -27,16 +27,9 @@ The directory and frontmatter `name` must match in lowercase kebab-case. Include
 `work`, or `personal work`, for the GitHub laptop, the GitLab and Jira laptop,
 or both. Add `metadata.featured: "true"` only for site curation.
 
-Use short request keywords and let skills compose. The main agent plans,
-dispatches subagents, integrates results and reports; subagents do the work and
-never start subagents. Do not hardcode models, providers or harnesses. Use the
-user's named model per request, or the harness default when none is named.
-Report an unavailable model without substituting.
-
-For adapted skills, use only `metadata.author: "<original author>"` for
-attribution. Do not add license files or credit sections. Install with
-`npx skills@latest add abijith-suresh/skills --skill <name> ...`, without global
-loader files.
+Use short request keywords and let skills compose; how agents work for me lives
+in `how-i-work`. Never name a model, provider or harness in a skill. For adapted
+skills, credit the original author with `metadata.author: "<original author>"`.
 
 Keep the README catalog and count in sync. Use plain words, sentence-case
 headings and concrete claims. Keep workflows focused without a line target.
