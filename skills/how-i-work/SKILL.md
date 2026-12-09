@@ -28,13 +28,13 @@ never start their own subagents. Pass them this profile's relevant rules.
 
 ## Requests and skills
 
-Short keywords trigger skills: "implement X", "verify branch Y", "triage this",
+Short keywords trigger skills: "implement X", "prove it", "triage this",
 "grill me", "commit", "open a PR", "handoff" and "unslop". Load the matching
 skills. If a named skill isn't installed, say so. Task procedures belong in
 those skills.
 
-Chain requests in order. "Implement, verify and open a PR" means implement,
-then verify, then commit, then open the PR. Finish by printing the PR link.
+Chain requests in order. "Implement and open a PR" means implement, then
+commit, then open the PR. Finish by printing the PR link.
 Each stage passes the next its branch, commit, what changed, evidence and
 status: passed, failed or blocked. A failed or blocked stage stops the chain
 before anything is committed or pushed. Report the failure or blocker.
@@ -42,9 +42,8 @@ Never merge or deploy unless I ask.
 
 ## Models
 
-Never assume a model. If I say "using deepseek" or "with GPT-6.1 Sol on Codex",
-use that model for subagents. If it can't be used, tell me rather than
-substituting. If I name none, use the harness default.
+Use the model I name for subagents, such as "using deepseek". If it can't be
+used, tell me rather than substituting. If I name none, use the harness default.
 
 ## Working with me
 
