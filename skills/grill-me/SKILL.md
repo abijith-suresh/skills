@@ -22,8 +22,7 @@ during the discussion.
 Dispatch a subagent to read relevant files, trace dependencies, and check
 existing behavior. Ask it to return code facts with file references, constraints,
 and open decisions the code cannot answer. It must not edit files or start
-subagents. Use the user's named model, or the harness default if none is named.
-If that model is unavailable, report it without substituting.
+subagents.
 
 Use those facts to ask specific questions and skip anything the code already
 answers. Keep facts separate from assumptions. If later answers need more code
@@ -68,8 +67,7 @@ these sections, using "None" where appropriate:
 
 If the user chained further work, such as "grill me, then implement and open a
 PR", pass the summary to the next stage and continue without asking "ready for
-the next step?". The main agent orchestrates that work through subagents, which
-never start their own subagents. Keep unresolved blockers explicit and settle
+the next step?". Keep unresolved blockers explicit and settle
 any that prevent the next stage from proceeding. If the user stopped all work,
 end with the summary and do not continue the chain. If nothing was chained,
 end with the summary.
