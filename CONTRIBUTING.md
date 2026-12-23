@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - [mise](https://mise.jdx.dev/) for managing tool versions
-- Node `24.20.0` and Bun `1.4.1`, pinned in `mise.toml`
+- Node `26.14.0` and Bun `1.4.1`, pinned in `mise.toml`
 
 ```bash
 mise install
