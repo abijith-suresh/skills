@@ -7,41 +7,29 @@ on:
 permissions: {}
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   ci:
-    name: CI
+    name: ci
     permissions:
       contents: read
-    uses: abijith-suresh/workflows/.github/workflows/ci.yml@c334dcfa9d4b80c568c59045af16fa95d192d8f5 # v0.13.0
+    uses: abijith-suresh/workflows/.github/workflows/ci.yml@dde2d301c2baee314923d0bb8c6dfb5a3096b3da # v0.15.0
+    with:
+      changesets: true
 
-  dependency-review:
-    name: dependency-review
-    permissions:
-      contents: read
-    uses: abijith-suresh/workflows/.github/workflows/dependency-review.yml@c334dcfa9d4b80c568c59045af16fa95d192d8f5 # v0.13.0
-
-  changeset:
-    name: changeset
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - name: Require a changeset for changed versioned packages
-        uses: abijith-suresh/workflows/.github/actions/changeset@c334dcfa9d4b80c568c59045af16fa95d192d8f5 # v0.13.0
+  # Repository-local jobs go here; add each one to the gate's needs.
 
   gate:
     name: gate
-    if: ${{ !cancelled() }}
-    needs: [ci, dependency-review, changeset]
+    if: always()
+    needs: [ci]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
     steps:
       - name: Require every job to succeed
-        uses: abijith-suresh/workflows/.github/actions/gate@c334dcfa9d4b80c568c59045af16fa95d192d8f5 # v0.13.0
+        uses: abijith-suresh/workflows/.github/actions/gate@dde2d301c2baee314923d0bb8c6dfb5a3096b3da # v0.15.0
         with:
           needs: ${{ toJSON(needs) }}

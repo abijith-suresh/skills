@@ -64,10 +64,10 @@ needs no release, add an empty changeset: a `.changeset/<name>.md` file
 containing only `---` on two lines. The CI check rejects the `{}` front matter
 that `bun run changeset --empty` writes.
 
-The CI `changeset` job fails a pull request that changes shipped files without
-a changeset. `changedFilePatterns` in `.changeset/config.json` lists what ships;
-tests, docs, tooling config, and `.github` do not count. Dependabot pull
-requests need no changeset.
+The `ci / changeset` check fails a pull request that changes shipped files
+without a changeset. `changedFilePatterns` in `.changeset/config.json` lists
+what ships; tests, docs, tooling config, and `.github` do not count. Dependabot
+pull requests need no changeset.
 
 ## Prose
 
