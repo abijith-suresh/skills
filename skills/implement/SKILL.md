@@ -24,8 +24,11 @@ ambiguity changes what gets built.
    make the change, and add a regression test if existing tests missed it.
 3. Give the verifier the original request and the integrated diff, nothing else
    from the implementer. The verifier derives acceptance criteria from the
-   request, tests those, and runs the repo's required checks. Mocks and static
-   checks cover only what they exercise.
+   request and tests those. Agree who runs each required check. If an
+   authorized push will run the same check on the final change, the verifier
+   can use its successful hook output where repo rules allow. Run any missing
+   checks before reporting success. Mocks and static checks cover only what
+   they exercise.
 4. The parent reads the diff and evidence against the request. Reuse valid
    checks; rerun after code, inputs, or environment change, or to close a gap.
    Send discrepancies back to the implementer, then reverify. After three
