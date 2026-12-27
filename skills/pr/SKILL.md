@@ -15,6 +15,16 @@ branch. This is personal GitHub; squash merge means the PR title becomes the
 commit on the default branch. This skill does not commit: if the work is
 uncommitted, stop and tell the user to run `commit` first.
 
+## Checks
+
+Before an authorized push, check what the active pre-push hook runs. Let
+it run the full suite once if that satisfies the repo's rules. Keep focused
+tests and any separate required checks. Confirm the hook ran and passed.
+If it didn't run, run the missing checks yourself. Never bypass a hook.
+
+When waiting for CI, use completion notifications if available. Recheck
+the current commit before acting on a result.
+
 ## Title
 
 Derive the title from the **net diff**, not the first commit:
